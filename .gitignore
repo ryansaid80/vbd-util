@@ -1,0 +1,9 @@
+plots/
+local-run.sh
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/
+*.iml
