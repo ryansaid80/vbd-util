@@ -1,6 +1,6 @@
-# Bolide Search
+# VBD Util
 
-A package for reading and analyzing VBD (Vaisala Broadband Data) files.
+A package for reading and analyzing multi-channel VBD (Vaisala Broadband Data) files from GLD360 sensors.
 
 ## Installation
 
@@ -40,6 +40,7 @@ Arguments:
 - --nperseg: STFT window length
 - --no-log: disable dB scaling
 - --save-root: output directory / prefix
+- --min-start-time: minimum start time in ISO format YYYY-MM-DDTHH:MM:SS
 
 The output file name includes the start timestamp:
 `spectrogram_ch<idx>_<YYYY-MM-DD_HHMMSS...>.png`

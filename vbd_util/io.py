@@ -25,28 +25,28 @@ def read_packet(file_contents, offset):
 
     sample_frequency = struct.unpack('>i',file_contents[offset:offset+4])[0]
     offset+=4
-    print(f"Sample frequency={sample_frequency}")
+    # print(f"Sample frequency={sample_frequency}")
 
     sample_index = struct.unpack('>q',file_contents[offset:offset+8])[0]
     offset+=8
-    print(f"Sample index={sample_index}")
+    # print(f"Sample index={sample_index}")
 
     data = VBData(sample_frequency, sample_index)
 
     num_channels = struct.unpack('>i',file_contents[offset:offset+4])[0]
     offset+=4
-    print(f"Channel count={num_channels}")
+    # print(f"Channel count={num_channels}")
 
 
     for c in range(num_channels):
 
         num_samples = struct.unpack('>i',file_contents[offset:offset+4])[0]
         offset+=4
-        print(f"Ch {c}: Sample count={num_samples}")
+        # print(f"Ch {c}: Sample count={num_samples}")
 
         scale_factor = struct.unpack('>d',file_contents[offset:offset+8])[0]
         offset+=8
-        print(f"Ch {c} scale factor={scale_factor}")
+        # print(f"Ch {c} scale factor={scale_factor}")
 
         channel = VBChannel(num_samples)
         data.add_channel(channel)

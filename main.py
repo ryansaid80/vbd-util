@@ -9,6 +9,8 @@ Main script for processing VBD (Vaisala Broadband Data) files.
 import argparse
 from vbd_util.io import read_file
 from vbd_util.plotting import plot_spectrogram
+from datetime import datetime, timezone
+
 
 
 
@@ -21,10 +23,18 @@ def main():
     arg_parser.add_argument("--nperseg", type=int, default=1024, help="STFT window length")
     arg_parser.add_argument("--save-root", default="./", help="Output directory or filename prefix")
     arg_parser.add_argument("--no-log", action="store_true", help="Disable log(dB) scaling of spectrogram")
+    arg_parser.add_argument("--min-start-time", type=lambda s: datetime.strptime(s, '%Y-%m-%dT%H:%M:%S').replace(tzinfo=timezone.utc), help="Minimum start time (ISO format: YYYY-MM-DDTHH:MM:SS)")
     args = arg_parser.parse_args()
 
     chunks = []
     for data in read_file(args.file):
+
+        start_time = data.datetime 
+        # optionally wait until start time greater than a supplied min time in args
+        if args.min_start_time and start_time < args.min_start_time:
+            continue
+
+
         if len(chunks) < args.num_chunks:
             chunks.append(data)
             print(data.to_string())

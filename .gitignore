@@ -1,5 +1,5 @@
 plots/
-local-run.sh
+local-*
 .venv/
 __pycache__/
 *.pyc
