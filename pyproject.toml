@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vbd_util"
+version = "1.1.0"
+description = "Read and write VBD (Vaisala Broadband Data) lightning waveform files"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Vaisala" }]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "matplotlib",
+    "scipy",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+vbd_util = "vbd_util.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ryansaid80/vbd-util"
+
+[tool.setuptools]
+packages = ["vbd_util"]

@@ -1,9 +1,12 @@
 #
-# Copyright (c) Vaisala Oyj. All rights reserved.
+# Copyright (c) 2025 Vaisala
+# SPDX-License-Identifier: MIT
 #
 """
 Plotting functions for VBD (Vaisala Broadband Data) visualization.
 """
+
+import os
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -70,6 +73,7 @@ def plot_spectrogram(
     vmin: Optional[float] = None,
     vmax: Optional[float] = None,
     use_log: bool = True,
+    fmax_khz: Optional[float] = None,
     ):
     """
     Concatenate sequential VBData chunks for one channel and plot a spectrogram.
@@ -91,6 +95,7 @@ def plot_spectrogram(
         vmin, vmax: Color limits (after log if use_log). If either is None it will
             be auto-estimated from the 1st and 99th percentiles (independently).
         use_log: If True, convert power to dB.
+        fmax_khz: Upper limit of the frequency axis in kHz; None shows up to Nyquist.
     Returns:
         (f, t, S) frequency bins, time bins, (possibly dB) spectrogram matrix.
     """
@@ -142,6 +147,8 @@ def plot_spectrogram(
 
     plt.figure(figsize=(8, 4))
     plt.pcolormesh(t, f/1e3, S_plot, shading="auto", cmap=cmap, vmin=vmin, vmax=vmax)
+    if fmax_khz is not None:
+        plt.ylim([0, fmax_khz])
     plt.ylabel("Frequency (kHz)")
     if start_label:
         plt.xlabel(f"Time since {start_label} (s)")
@@ -150,6 +157,8 @@ def plot_spectrogram(
     plt.colorbar(label=label)
     plt.title(f"Channel {channel_index} Spectrogram")
     out_path = f"{save_root}spectrogram_ch{channel_index}_{safe_start}.png"
+    if os.path.dirname(out_path):
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
     plt.tight_layout()
     plt.savefig(out_path, dpi=400)
     plt.close()

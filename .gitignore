@@ -6,4 +6,7 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
-*.iml
+*.imlout/
+*.egg-info/
+.pytest_cache/
+temp-*.md
